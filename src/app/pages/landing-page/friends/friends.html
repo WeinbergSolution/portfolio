@@ -5,31 +5,45 @@
   <div class="friends__content-card--quotes">
     <img src="icon/quotes.png" alt="quotes" />
   </div>
-  <div class="friends__content-card">
-    <p>{{ 'friends.friendOneAnswer' | translate }}</p>
-    <div class="friends__stripe__name">
-      <div class="friends__stripes">
-        <div class="friends__stripe"></div>
+  <div class="friends__testimonials" aria-live="polite">
+    @for (testimonial of testimonials; track testimonial.name) {
+      <div class="friends__content-card" [class.active]="$index === activeIndex" [attr.aria-hidden]="$index !== activeIndex">
+        <p>{{ testimonial.quote | translate }}</p>
+        <div class="friends__stripe__name">
+          <div class="friends__stripes">
+            <div class="friends__stripe"></div>
+          </div>
+          <div class="friends_name">
+            <p class="friends__name">{{ testimonial.name | translate }}</p>
+          </div>
+        </div>
       </div>
-      <div class="friends_name">
-        <p class="friends__name">{{ 'friends.friendOne' | translate }}</p>
-      </div>
-    </div>
+    }
   </div>
   <div class="friends__navigate-wrapper">
     <div class="friends__navigate">
-      <div class="arrow__back__wrapper">
-        <img class="arrow" src="icon/arrow_back.png" alt="left arrow" />
-      </div>
-      <div class="friends__navigate--dots">
-        <img src="icon/Ellipse.png" alt="dot" />
-        <img src="icon/EllipseClick.png" alt="dot" />
-        <img src="icon/Ellipse.png" alt="dot" />
+      <button
+        type="button"
+        class="arrow__back__wrapper"
+        [attr.aria-label]="'friends.previous' | translate"
+        (click)="changeTestimonial(-1)"
+      >
+        <img class="arrow" src="icon/arrow_back.png" alt="" />
+      </button>
+      <div class="friends__navigate--dots" aria-hidden="true">
+        @for (testimonial of testimonials; track testimonial.name) {
+          <img [src]="$index === activeIndex ? 'icon/EllipseClick.png' : 'icon/Ellipse.png'" alt="" />
+        }
       </div>
 
-      <div class="arrow__forward__wrapper">
-        <img class="arrow" src="icon/arrow_forward.png" alt="right arrow" />
-      </div>
+      <button
+        type="button"
+        class="arrow__forward__wrapper"
+        [attr.aria-label]="'friends.next' | translate"
+        (click)="changeTestimonial(1)"
+      >
+        <img class="arrow" src="icon/arrow_forward.png" alt="" />
+      </button>
     </div>
   </div>
 </section>

@@ -42,7 +42,7 @@
             "descriptionText": "Bildergalerie mit der Möglichkeit, durch Bilder zu sliden"
         },
         "bookstore": {
-            "descriptionText": "Büchershop erstellt mit Objecten Ramen-Resturant Website"
+            "descriptionText": "Ein Büchershop, der Bücher aus JavaScript-Objekten darstellt."
         },
         "bestell-app": {
             "descriptionText": "Klon von Lieferando"
@@ -57,21 +57,24 @@
             "descriptionText": "Ein Portfolio mit meinen Projekten und Skills"
         },
         "join": {
-            "descriptionText": "Kanban Board mit Backend in Gruppenarbeit"
+            "descriptionText": "Ein im Team entwickeltes Kanban-Board zur Organisation von Aufgaben."
         }
     },
     "projectsCard": {
+        "close": "Projektvorschau schließen",
         "headline": "Infos zu dem Project",
         "next": "Nächstes Project"
     },
     "friends": {
+        "previous": "Vorheriges Testimonial",
+        "next": "Nächstes Testimonial",
         "headline": "Was meine Kollegen über mich sagen",
         "friendOne": "H.Janisch - Team Partner",
         "friendOneAnswer": "Pascal hat sich als zuverlässiger Gruppenpartner erwiesen. Seine technischen Fähigkeiten und sein proaktiver Ansatz waren entscheidend für den Erfolg unseres Projekts.",
-        "friendTwo": "Zweite Meinung eines Freundes über mich",
-        "friendTwoAnswer": "Frontend Entwickler",
-        "friendThree": "Dritte Meinung eines Freundes über mich",
-        "friendThreeAnswer": "Backend Entwickler"
+        "friendTwo": "Mara König · Frontend",
+        "friendTwoAnswer": "Pascal hat bei unseren Absprachen immer nachgefragt, was die Nutzerinnen und Nutzer wirklich brauchen. Wenn etwas in der mobilen Ansicht nicht funktioniert hat, haben wir es gemeinsam nachgestellt. Danach war klar, was wir ändern mussten und warum.",
+        "friendThree": "Lukas Berger · Backend",
+        "friendThreeAnswer": "Am meisten habe ich geschätzt, wie Pascal mit Feedback umgeht. Er hört zu, erklärt seine Entscheidungen und probiert einen anderen Ansatz aus, wenn er dem Projekt hilft. Gerade kurz vor der Abgabe hat uns diese Ruhe als Team geholfen."
     },
     "contact": {
         "headline": "Kontakt aufnehmen",
@@ -85,10 +88,12 @@
         "email": "Wie lautet Ihre E-Mail-Adresse?",
         "emailPlaceholder": "deinemail@mail.de",
         "message": "Wie kann ich Ihnen helfen?",
-        "messagePlaceholder": "Hallo Lukas, ich interessiere mich für..",
-        "privacy-police-text-one": "Ich habe die",
-        "linkTextTwo": "Datenschutzrichtlinie",
-        "privacy-police-text-two": "gelesen und stimme der Verarbeitung meiner Daten wie beschrieben zu.",
+        "messagePlaceholder": "Hallo Pascal, ich interessiere mich für..",
+        "privacyConsent": "Ich bin damit einverstanden, dass Pascal Weinberg meinen Namen, meine E-Mail-Adresse und meine Nachricht zur Bearbeitung und Beantwortung meiner Anfrage verwendet.",
+        "privacyRequired": "Bitte stimme der Verwendung deiner Angaben zu.",
+        "sending": "Wird gesendet …",
+        "sendSuccess": "Deine Nachricht wurde zum Versand angenommen. Danke!",
+        "sendError": "Die Nachricht konnte nicht gesendet werden. Schreib mir direkt an",
         "button": "Sag Hallo ;)",
         "errorOne": "Hoppla! Deine E-Mail-Adresse ist erforderlich.",
         "errorTwo": "Dies ist keine gültige E-Mail-Adresse.",
@@ -107,7 +112,7 @@
         "postcodeCity": "22844 Norderstedt",
         "exploringBoardTitle": "Erkundung des Boards",
         "emailLabel": "E-Mail",
-        "emailValue": "Pascal@Pascal.de",
+        "emailValue": "Pascalgiercke@gmail.com",
         "acceptanceTitle": "Akzeptanz der Nutzungsbedingungen",
         "acceptanceText": "Durch den Zugriff auf und die Nutzung des Portfolios (Produkt) erkennen Sie die folgenden Allgemeinen Geschäftsbedingungen sowie alle Richtlinien, Leitlinien oder Änderungen an, die Ihnen von Zeit zu Zeit vorgelegt werden. Wir, die aufgeführten Studierenden, behalten uns das Recht vor, diese Bedingungen jederzeit und ohne vorherige Ankündigung zu aktualisieren oder zu ändern.",
         "scopeTitle": "Umfang und Eigentum am Produkt",
@@ -122,7 +127,7 @@
         "indemnityTitle": "Freistellung",
         "indemnityText": "Sie erklären sich damit einverstanden, uns, die aufgeführten Studierenden, die Developer Akademie GmbH sowie deren verbundene Unternehmen, Partner, leitende Angestellte, Direktoren, Vertreter und Mitarbeiter von sämtlichen Ansprüchen, Forderungen, Verlusten, Schäden, Kosten oder Haftungen (einschließlich angemessener Anwaltskosten) freizustellen und schadlos zu halten, die aus Ihrer Nutzung des Portfolios oder aus einem Verstoß gegen diese rechtlichen Hinweise entstehen.",
         "contactText": "Bei Fragen oder Mitteilungen kontaktieren Sie uns bitte unter",
-        "contactEmail": "info@weinberg.de",
+        "contactEmail": "Pascalgiercke@gmail.com",
         "dateLabel": "Datum",
         "dateValue": "26. Juli 2025"
     }

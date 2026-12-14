@@ -1,6 +1,5 @@
-import { Component, inject, input } from '@angular/core';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { RouterLink } from '@angular/router';
+import { Component, input, output } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 export interface Project {
   name: string;
@@ -14,13 +13,11 @@ export interface Project {
 
 @Component({
   selector: 'app-project-card',
-  imports: [TranslatePipe, RouterLink],
+  imports: [TranslatePipe],
   templateUrl: './project-card.html',
   styleUrl: './project-card.scss',
 })
 export class ProjectCard {
-  private translate = inject(TranslateService);
-
   icon = {
     HTML: 'icon/html_project_thumbnail.png',
     CSS: 'icon/css_project_thumbnail.png',
@@ -52,11 +49,7 @@ export class ProjectCard {
         return '';
     }
   }
-  classToggled = false;
-  toggleField() {
-    this.classToggled = !this.classToggled;
-  }
-
   project = input.required<Project>();
-  index = input.required();
+  index = input.required<number>();
+  next = output<void>();
 }

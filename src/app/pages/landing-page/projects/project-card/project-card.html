@@ -1,7 +1,7 @@
 <section class="projectCard">
-  <div class="projectCard__button__wrapper">
-    <button class="projectCard_popp__button" (click)="toggleField()">X</button>
-  </div>
+  <form method="dialog" class="projectCard__button__wrapper">
+    <button class="projectCard_popp__button" [attr.aria-label]="'projectsCard.close' | translate">X</button>
+  </form>
 
   <div class="projectCard__wrapper">
     <div class="projectCard__img__wrapper">
@@ -9,8 +9,8 @@
     </div>
     <div class="projectCard__info__wrapper">
       <div class="projectCard__headline">
-        <span>0{{ index() }}</span>
-        <h1>{{ project().name }}</h1>
+        <span>0{{ index() + 1 }}</span>
+        <h1 id="project-title">{{ project().name }}</h1>
       </div>
       <div class="projectCard__text__wrapper">
         <div>
@@ -45,7 +45,6 @@
           target="_blank"
           rel="noopener noreferrer"
           class="btn"
-          class="btn"
         >
           <div class="btn__img__wrapper">
             <p>Live Test</p>
@@ -55,15 +54,9 @@
       </div>
     </div>
 
-    <a [routerLink]="['/']" fragment="projects"
-      ><div class="projectCard__footer__wrapper">
-        <p>{{ 'projectsCard.next' | translate }}</p>
-        <img
-          src="icon/project_footer_arrow.png"
-          alt="Arrow next Project"
-          class="projectCard__arrow-right"
-        />
-      </div>
-    </a>
+    <button type="button" class="projectCard__footer__wrapper" (click)="next.emit()">
+      <span>{{ 'projectsCard.next' | translate }}</span>
+      <img src="icon/project_footer_arrow.png" alt="" class="projectCard__arrow-right" />
+    </button>
   </div>
 </section>

@@ -22,23 +22,30 @@
   <div class="hero__wrapper_bikini_bottom">
     <div class="hero__wrapper-stripe">
       <div class="hero__wrapper-arrow-down">
-        <span [routerLink]="['/']" fragment="about" class="hero__arrow-down">&darr;</span>
+        <a
+          [routerLink]="['/']"
+          fragment="about"
+          class="hero__arrow-down"
+          [attr.aria-label]="'navbar.about' | translate"
+        >
+          <span aria-hidden="true">&darr;</span>
+        </a>
 
-        <img class="hero__stripe-left" src="icon/Hero_stripe_left.png" />
+        <img class="hero__stripe-left" src="icon/Hero_stripe_left.png" alt="" />
       </div>
 
       <div class="hero__wrapper-sozial">
-        <a href="mailto:pascalgiercke@gmail.com" target="_blank"
-          ><div class="hero__sozial-icon email"></div>
+        <a href="mailto:Pascalgiercke@gmail.com" aria-label="Pascalgiercke@gmail.com">
+          <div class="hero__sozial-icon email" aria-hidden="true"></div>
+          <span class="email_adress">Pascalgiercke@gmail.com</span>
         </a>
-        <div class="email_adress hero__sozial-icon">Pascal@mail.de</div>
         <a href="https://github.com/WeinbergSolution" target="_blank"
           ><div class="hero__sozial-icon github"></div>
         </a>
         <a href="https://de.linkedin.com/in/pascal-weinberg-6a45b1114" target="_blank"
           ><div class="hero__sozial-icon linkedin"></div
         ></a>
-        <img class="hero__stripe-right" src="icon/hero_stripe_right_white.png" />
+        <img class="hero__stripe-right" src="icon/hero_stripe_right_white.png" alt="" />
       </div>
     </div>
     <div class="hero__run-bunner">

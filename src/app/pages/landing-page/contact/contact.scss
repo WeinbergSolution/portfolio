@@ -29,6 +29,7 @@
     letter-spacing: -3%;
     hyphens: auto;
     text-wrap: balance;
+    overflow-wrap: anywhere;
   }
 
   h3 {
@@ -165,38 +166,17 @@
 
   &-wrapper {
     display: flex;
-    gap: 22px;
-  }
-
-  &-checkbox {
-    display: flex;
+    gap: 12px;
     align-items: flex-start;
-    padding-top: 35px;
+    cursor: pointer;
 
     input {
-      opacity: 1;
+      flex: 0 0 20px;
+      width: 20px;
+      height: 20px;
+      accent-color: color.$textSecondary-color;
       cursor: pointer;
-      height: 18px;
-      width: 18px;
-      background: transparent;
-      appearance: none;
-      border: 2px solid color.$textSecondary-color;
     }
-  }
-
-  &-text {
-    padding-bottom: 10px;
-  }
-
-  .contact__container-form-privacy-text-two {
-    padding-top: 10px;
-    padding-bottom: 25px;
-  }
-
-  .contact__container-form-privacy-link {
-    color: color.$textSecondary-color;
-
-    cursor: pointer;
   }
 
   .contact__container-form-privacy-button {
@@ -211,11 +191,26 @@
     border-width: 1px;
     border: 1px solid rgba(255, 255, 255, 0.5);
     background: transparent;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
 
     &-wrapper {
       display: flex;
       justify-content: center;
     }
+  }
+}
+
+.contact__submission {
+  text-align: center;
+  overflow-wrap: anywhere;
+
+  a {
+    text-decoration: underline;
   }
 }
 

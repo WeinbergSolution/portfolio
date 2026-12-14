@@ -27,8 +27,20 @@
     }
   }
 
+  &__testimonials {
+    display: grid;
+  }
+
   &__content-card {
-    opacity: 1;
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    visibility: hidden;
+
+    &.active {
+      visibility: visible;
+    }
     padding-top: 40px;
     border-radius: 32px;
     border-width: 1px;
@@ -66,6 +78,7 @@
   }
 
   &__content-card--quotes {
+    width: fit-content;
     position: relative;
     top: 38px;
     left: 2px;
@@ -96,10 +109,10 @@
   }
 
   .friends_name {
-    flex: 1;
+    flex: 0 1 auto;
 
     p {
-      white-space: nowrap;
+      padding-right: clamp(20px, 5vw, 40px);
     }
   }
 
@@ -129,7 +142,14 @@
   }
 }
 
-.arrow__back__wrapper {
+.arrow__back__wrapper,
+.arrow__forward__wrapper {
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  cursor: pointer;
+
   img {
     transition: transform 0.3s ease-in-out;
   }
@@ -141,10 +161,6 @@
   }
 }
 
-.arrow__forward__wrapper {
-  img {
-  }
-}
 .arrow__forward__wrapper:hover {
   img {
     transform: translate(4px, 0px);

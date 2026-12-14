@@ -1,69 +1,35 @@
-import { Component, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ProjectCard, Project } from './project-card/project-card';
 
 @Component({
   selector: 'app-projects',
-  imports: [RouterLink, TranslatePipe, ProjectCard],
+  imports: [TranslatePipe, ProjectCard],
   templateUrl: './projects.html',
   styleUrls: ['./projects.scss'],
 })
 export class Projects {
-  projects = [
-    // {
-    //   name: 'Sakura',
-    //   description: 'future.sakura.descriptionText',
-    //   status: 'done',
-    //   skills: ['HTML', 'CSS'],
-    //   link: '#',
-    //   linkProject: '#',
-    // },
-
-    // {
-    //   name: 'Kochwelt',
-    //   description: 'future.kochwelt.descriptionText',
-    //   status: 'done',
-    //   skills: ['HTML', 'CSS'],
-    //   link: '#',
-    //   linkProject: '#',
-    // },
+  projects: Project[] = [
     {
       name: 'Fotogram',
       description: 'future.fotogram.descriptionText',
       status: 'done',
-      skills: ['HTML', 'CSS'],
+      skills: ['HTML', 'CSS', 'JavaScript'],
       link: 'https://github.com/WeinbergSolution/fotogram',
       linkProject: 'https://pascalweinberg.developerakademie.net/fotogram/index.html',
-      logo: 'img/join.jpg',
+      logo: 'img/fotogram-preview.png',
     },
-    // {
-    //   name: 'Bookstore',
-    //   description: 'future.bookstore.descriptionText',
-    //   status: 'done',
-    //   skills: ['HTML', 'CSS', 'JavaScript'],
-    //   link: 'https://github.com/WeinbergSolution/bookstore',
-    //   linkProject: '#',
-    // },
     {
-      name: 'Betsll-App',
+      name: 'Bestell-App',
       description: 'future.bestell-app.descriptionText',
       status: 'done',
-      skills: ['HTML', 'CSS'],
+      skills: ['HTML', 'CSS', 'JavaScript'],
       link: 'https://github.com/WeinbergSolution/bestellApp',
       linkProject: 'https://pascalweinberg.developerakademie.net/bestellApp/index.html',
-      logo: 'img/1.jpg',
+      logo: 'img/bestellApp-preview.png',
     },
-    // {
-    //   name: 'Pokedex',
-    //   description: 'future.pokedex.descriptionText',
-    //   status: 'done',
-    //   skills: ['HTML', 'CSS', 'JavaScript'],
-    //   link: '#',
-    //   linkProject: '#',
-    // },
     {
-      name: 'Pollo Loco',
+      name: 'El Pollo Loco',
       description: 'future.polloloco.descriptionText',
       status: 'done',
       skills: ['HTML', 'CSS', 'JavaScript'],
@@ -71,36 +37,35 @@ export class Projects {
       linkProject: 'https://pascalweinberg.developerakademie.net/ElPolloLoco/index.html',
       logo: 'img/el_Pollo_Loco.jpg',
     },
-    // {
-    //   name: 'Portfolio',
-    //   description: 'future.portfolio.descriptionText',
-    //   status: 'in progress',
-    //   skills: ['HTML', 'CSS', 'TypeScript', 'Angular'],
-    //   link: 'https://github.com/WeinbergSolution/portfolio',
-    //   linkProject: '#',
-    // },
-    // {
-    //   name: 'Join',
-    //   description: 'future.join.descriptionText',
-    //   descriptionEn: 'Hello',
-    //   status: 'upcoming',
-    //   skills: ['Angular', 'HTML', 'CSS', 'Firebase'],
-    //   link: 'https://pascalweinberg.developerakademie.net/fotogram/index.html',
-    //   linkProject: 'https://github.com/WeinbergSolution/fotogram',
-    //   logo: 'img/join.jpg',
-    // },
+    {
+      name: 'Join',
+      description: 'future.join.descriptionText',
+      status: 'done',
+      skills: ['Angular', 'TypeScript', 'HTML', 'CSS'],
+      link: 'https://github.com/WeinbergSolution/join-project',
+      linkProject: 'https://pascalweinberg.developerakademie.net/angular-projects/modul-15/join/index.html',
+      logo: 'img/join.jpg',
+    },
+    {
+      name: 'Bookstore',
+      description: 'future.bookstore.descriptionText',
+      status: 'done',
+      skills: ['HTML', 'CSS', 'JavaScript'],
+      link: 'https://github.com/WeinbergSolution/bookstore',
+      linkProject: 'https://pascalweinberg.developerakademie.net/bookstore/index.html',
+      logo: 'img/bookstore-preview.png',
+    },
   ];
 
-  currentProject = <Project>{};
-  currentIndex = 0;
+  currentIndex: number | null = null;
 
-  updateProject(index: number) {
-    this.currentProject = this.projects[index];
+  updateProject(index: number, dialog: HTMLDialogElement) {
     this.currentIndex = index;
+    if (!dialog.open) dialog.showModal();
   }
 
-  classToggled = false;
-  toggleField() {
-    this.classToggled = !this.classToggled;
+  nextProject(dialog: HTMLDialogElement) {
+    if (this.currentIndex === null) return;
+    this.updateProject((this.currentIndex + 1) % this.projects.length, dialog);
   }
 }

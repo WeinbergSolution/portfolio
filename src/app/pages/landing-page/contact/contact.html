@@ -20,9 +20,10 @@
     </div>
     <div class="contact__container-form">
       <form [formGroup]="contactForm" (ngSubmit)="submit()">
+        <input type="text" formControlName="website" autocomplete="off" hidden />
         <div
           class="contact__container-form-wrapper"
-          [class.error-border]="name?.touched && name?.invalid"
+          [class.error-border]="name.touched && name.invalid"
         >
           <p>
             {{ 'contact.name' | translate }}
@@ -31,9 +32,10 @@
             type="text"
             placeholder="{{ 'contact.namePlaceholder' | translate }}"
             formControlName="name"
+            maxlength="120"
           />
           <div class="error-message">
-            @if (name?.touched && name?.errors?.['required']) {
+            @if (name.touched && name.invalid) {
               {{ 'contact.errorThree' | translate }}
             }
           </div>
@@ -41,7 +43,7 @@
 
         <div
           class="contact__container-form-wrapper"
-          [class.error-border]="email?.touched && email?.invalid"
+          [class.error-border]="email.touched && email.invalid"
         >
           <p>
             {{ 'contact.email' | translate }}
@@ -50,11 +52,12 @@
             type="email"
             placeholder="{{ 'contact.emailPlaceholder' | translate }}"
             formControlName="email"
+            maxlength="254"
           />
           <div class="error-message">
-            @if (email?.touched && email?.errors?.['required']) {
+            @if (email.touched && email.hasError('required')) {
               {{ 'contact.errorOne' | translate }}
-            } @else if (email?.touched && email?.errors?.['email']) {
+            } @else if (email.touched && email.invalid) {
               {{ 'contact.errorTwo' | translate }}
             }
           </div>
@@ -62,7 +65,7 @@
 
         <div
           class="contact__container-form-wrapper"
-          [class.error-border]="message?.touched && message?.invalid"
+          [class.error-border]="message.touched && message.invalid"
         >
           <p>
             {{ 'contact.message' | translate }}
@@ -70,35 +73,35 @@
           <textarea
             placeholder="{{ 'contact.messagePlaceholder' | translate }}"
             formControlName="message"
+            maxlength="4000"
           ></textarea>
           <div class="error-message">
-            @if (message?.touched && message?.errors?.['required']) {
+            @if (message.touched && message.invalid) {
               {{ 'contact.errorFour' | translate }}
             }
           </div>
         </div>
 
         <div class="contact__container-form-privacy">
-          <div class="contact__container-form-privacy-wrapper">
-            <div class="contact__container-form-privacy-checkbox">
-              <input type="checkbox" id="privacy" formControlName="privacy" />
-            </div>
-            <div class="contact__container-form-privacy-text">
-              <span>
-                {{ 'contact.privacy-police-text-one' | translate }}
-                <span class="contact__container-form-privacy-link">{{
-                  'contact.linkTextTwo' | translate
-                }}</span>
-              </span>
-              <div class="contact__container-form-privacy-text-two">
-                <span>{{ 'contact.privacy-police-text-two' | translate }}</span>
-              </div>
-            </div>
-          </div>
+          <label class="contact__container-form-privacy-wrapper" for="privacy">
+            <input type="checkbox" id="privacy" formControlName="privacy" />
+            <span>{{ 'contact.privacyConsent' | translate }}</span>
+          </label>
+          @if (contactForm.controls.privacy.touched && contactForm.controls.privacy.invalid) {
+            <div class="error-message">{{ 'contact.privacyRequired' | translate }}</div>
+          }
           <div class="contact__container-form-privacy-button-wrapper">
-            <button class="contact__container-form-privacy-button" type="submit">
-              {{ 'contact.button' | translate }}
+            <button class="contact__container-form-privacy-button" type="submit" [disabled]="submission() === 'sending'">
+              {{ (submission() === 'sending' ? 'contact.sending' : 'contact.button') | translate }}
             </button>
+          </div>
+          <div class="contact__submission" role="status">
+            @if (submission() === 'success') {
+              {{ 'contact.sendSuccess' | translate }}
+            } @else if (submission() === 'error') {
+              {{ 'contact.sendError' | translate }}
+              <a href="mailto:Pascalgiercke@gmail.com">Pascalgiercke@gmail.com</a>
+            }
           </div>
         </div>
       </form>

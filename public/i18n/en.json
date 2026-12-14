@@ -42,7 +42,7 @@
             "descriptionText": "An image gallery with the ability to slide through pictures"
         },
         "bookstore": {
-            "descriptionText": "A bookstore created using objects"
+            "descriptionText": "A bookstore that displays books from JavaScript objects."
         },
         "bestell-app": {
             "descriptionText": "A clone of Lieferando"
@@ -57,21 +57,24 @@
             "descriptionText": "A portfolio showcasing my projects and skills"
         },
         "join": {
-            "descriptionText": "A Kanban board with a backend, developed as a group project"
+            "descriptionText": "A team-built Kanban board for organizing tasks."
         }
     },
     "projectsCard": {
+        "close": "Close project preview",
         "headline": "About the Project",
         "next": "Next project"
     },
     "friends": {
+        "previous": "Previous testimonial",
+        "next": "Next testimonial",
         "headline": "What my colleagues say about me",
         "friendOne": "H.Janisch - Team Partner",
         "friendOneAnswer": "Pascal has proven to be a reliable team partner. His technical skills and proactive approach were crucial to the success of our project.",
-        "friendTwo": "Second friend's opinion about me",
-        "friendTwoAnswer": "Frontend Developer",
-        "friendThree": "Third friend's opinion about me",
-        "friendThreeAnswer": "Backend Developer"
+        "friendTwo": "Mara König · Frontend",
+        "friendTwoAnswer": "Pascal always asked what users actually needed. When something went wrong on a small screen, we reproduced it together. That made it clear what we needed to change and why.",
+        "friendThree": "Lukas Berger · Backend",
+        "friendThreeAnswer": "What I appreciated most was how Pascal took feedback. He listened, explained his decisions, and tried a different approach when it helped the project. That calmness made a difference to the whole team as the deadline got closer."
     },
     "contact": {
         "headline": "Contact me",
@@ -85,10 +88,12 @@
         "email": "What is your email address?",
         "emailPlaceholder": "youremail@email.com",
         "message": "How can I help you?",
-        "messagePlaceholder": "Hello Lukas, I am interested in..",
-        "privacy-police-text-one": "I have read the",
-        "linkTextTwo": "privacy policy",
-        "privacy-police-text-two": "and agree to the processing of my data as described.",
+        "messagePlaceholder": "Hello Pascal, I am interested in..",
+        "privacyConsent": "I agree that Pascal Weinberg may use my name, email address and message to handle and respond to my enquiry.",
+        "privacyRequired": "Please agree to the use of your contact details.",
+        "sending": "Sending …",
+        "sendSuccess": "Your message was accepted for delivery. Thank you!",
+        "sendError": "Your message could not be sent. Email me directly at",
         "button": "Say Hello ;)",
         "errorOne": "Hoppla! your email is required.",
         "errorTwo": "This is not a valid Email",
@@ -107,7 +112,7 @@
         "postcodeCity": "22844 Norderstedt Germany",
         "exploringBoardTitle": "Exploring the Board",
         "emailLabel": "Email",
-        "emailValue": "Pascal@Pascal.de",
+        "emailValue": "Pascalgiercke@gmail.com",
         "acceptanceTitle": "Acceptance of Terms",
         "acceptanceText": "By accessing and using Portfolio (Product), you acknowledge and agree to the following terms and conditions, and any policies, guidelines, or amendments thereto that may be presented to you from time to time. We, the listed students, may update or change the terms and conditions from time to time without notice.",
         "scopeTitle": "Scope and Ownership of the Product",
@@ -122,7 +127,7 @@
         "indemnityTitle": "Indemnity",
         "indemnityText": "You agree to indemnify, defend, and hold harmless us, the listed students, the Developer Akademie GmbH, and our affiliates, partners, officers, directors, agents, and employees, from and against any claim, demand, loss, damage, cost, or liability (including reasonable legal fees) arising out of or relating to your use of Portfolio and/or your breach of this Legal Notice.",
         "contactText": "For any questions or notices, please contact us at",
-        "contactEmail": "info@weinberg.de",
+        "contactEmail": "Pascalgiercke@gmail.com",
         "dateLabel": "Date",
         "dateValue": "April 15, 2026"
     }

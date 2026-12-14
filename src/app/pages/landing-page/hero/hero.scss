@@ -1,12 +1,10 @@
 @use '../../../styles/abstacts/variables' as color;
 
 .hero {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: 120px;
-  align-items: center;
-  height: 100vh;
+  --stripe-height: 110px;
+  display: grid;
+  grid-template: 1fr / minmax(0, 1fr);
+  min-height: max(580px, 100svh);
   background: linear-gradient(
     to top right,
     color.$primary-color 40%,
@@ -17,6 +15,8 @@
   // Hero Content Text & Button //
 
   &__content {
+    grid-area: 1 / 1;
+    place-self: center;
     text-align: center;
     color: color.$textPrimary-color;
     margin-left: 12px;
@@ -48,55 +48,30 @@
       border: 1px solid color.$textPrimary-color;
     }
 
-    .run-text-btn-container-text {
+    :is(.run-text-btn-container-text, .run-text-btn-container-text-two) {
       color: color.$textPrimary-color;
       font-family: 'Karla' Regular;
-      font-size: 18px;
+      font-size: clamp(16px, 4.7vw, 18px);
     }
-    .run-text-btn-container-text-two {
-      color: color.$textPrimary-color;
-      font-family: 'Karla' Regular;
 
-      font-size: 18px;
+    .run-text-btn-container-text-two {
+      --button-duration: 7s;
     }
 
     .btn:hover {
-      border: 1px solid color.$textSecondary-color;
+      border-color: color.$textSecondary-color;
+
       .run-text-btn-container {
         width: 100%;
-        z-index: 999;
         overflow: hidden;
-        /* Clips the text at the edges */
         white-space: nowrap;
-        /* Forces everything into one line */
-        background: transparent;
-        /* Or your background color */
       }
 
-      .run-text-btn-container-text {
+      :is(.run-text-btn-container-text, .run-text-btn-container-text-two) {
         display: inline-block;
-        /* Essential for transform to work */
-        margin: 0;
-        z-index: 998;
         padding-left: 100%;
-        /* Starts the text just outside the right edge */
-
         color: color.$textSecondary-color;
-
-        animation: laufschrift 5s linear infinite;
-      }
-
-      .run-text-btn-container-text-two {
-        display: inline-block;
-        /* Essential for transform to work */
-        margin: 0;
-        z-index: 999;
-        padding-left: 100%;
-        /* Starts the text just outside the right edge */
-
-        color: color.$textSecondary-color;
-
-        animation: laufschrift 7s linear infinite;
+        animation: laufschrift var(--button-duration, 5s) linear infinite;
       }
     }
 
@@ -115,6 +90,10 @@
   // Hero Arrow & Sozial bereich //
 
   &__wrapper_bikini_bottom {
+    grid-area: 1 / 1;
+    align-self: end;
+    position: relative;
+    pointer-events: none;
     display: flex;
     width: 100%;
     flex-direction: column;
@@ -124,6 +103,7 @@
     width: 100%;
     display: flex;
     justify-content: space-between;
+    align-items: flex-end;
     padding: 0 16px 0 16px;
   }
 
@@ -136,47 +116,33 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
+    gap: 10px;
   }
 
   &__arrow-down {
-    // animation //
-    display: inline-block;
-    /* Essential for transform/animation to work */
-    /* The Animation: name | duration | timing | repetition */
-    animation: bounce 2s ease-in-out infinite;
-    /* Optional: smoothing for the movement */
-    will-change: transform;
-
-    :hover {
-      border-color: color.$textPrimary-color;
-    }
-
-    @keyframes bounce {
-      0%,
-      100% {
-        transform: translateY(0);
-      }
-
-      50% {
-        transform: translateY(10px);
-        /* Moves down by 10px */
-      }
-    }
+    display: grid;
     width: 100%;
     height: 50px;
-    text-align: center;
+    place-items: center;
+    overflow: hidden;
+    pointer-events: auto;
     color: color.$textPrimary-color;
     font-size: 18px;
     border-radius: 100px;
     border: solid 1px color.$textSecondary-color;
-    padding-top: 10px;
     cursor: pointer;
+
+    span {
+      animation: bounce 2s ease-in-out infinite;
+    }
   }
 
-  &__stripe-left {
+  &__stripe-left,
+  &__stripe-right {
+    display: block;
     width: 1px;
-    height: 220px;
+    height: var(--stripe-height);
   }
 
   // Right SOzial & Stripe
@@ -188,16 +154,10 @@
     align-items: center;
     justify-content: flex-end;
     gap: 10px;
-  }
 
-  &__sozial-icon {
-    width: 32px;
-    height: 32px;
-  }
-
-  &__stripe-right {
-    width: 1px;
-    height: 110px;
+    a {
+      pointer-events: auto;
+    }
   }
 
   // Run Bunner Hero Bottom //
@@ -217,6 +177,21 @@
     justify-content: center;
     align-items: center;
     overflow: hidden;
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(-4px);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__arrow-down span {
+    animation: none;
   }
 }
 
@@ -287,25 +262,24 @@
 /* Hover → weiße Version */
 .email:hover {
   background-image: url('../../../../../public/icon/hero_email_icon_white.png');
-  width: 50px;
-  height: 50px;
 }
 
 .github:hover {
   background-image: url('../../../../../public/icon/hero_git_icon_white.png');
-  width: 50px;
-  height: 50px;
 }
 
 .linkedin:hover {
   background-image: url('../../../../../public/icon/hero_linkedin_icon_white.png');
+}
+
+:is(.email, .github, .linkedin):hover {
   width: 50px;
   height: 50px;
 }
 
 @media (min-width: 768px) {
   .hero {
-    gap: 0px;
+    --stripe-height: 186px;
   }
   .hero__content {
     margin: 0;
@@ -334,29 +308,17 @@
   }
 
   .email_adress {
-    display: flex;
-    align-items: center;
-    font-family: 'Karla', sans-serif;
-    font-weight: 400;
-    font-style: Regular;
-    font-size: 18px;
-
-    line-height: 120%;
-    letter-spacing: 0%;
-    transform: rotate(-90deg);
+    display: block;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    white-space: nowrap;
+    font: 400 clamp(14px, 2.2svh, 18px) / 1.2 'Karla', sans-serif;
   }
 
   .github {
     margin-top: 16px;
   }
 
-  .hero__stripe-right {
-    height: 186px;
-  }
-
-  .hero__stripe-left {
-    height: 240px;
-  }
 
   .hero__wrapper-stripe {
     padding: 0 96px 0 96px;
@@ -365,8 +327,26 @@
   }
 }
 
-@media (max-width: 768px) {
+@media (width < 768px) {
+  .hero {
+    grid-template-rows: 1fr auto;
+    padding-top: 98px;
+  }
+
+  .hero__wrapper_bikini_bottom {
+    grid-row: 2;
+  }
+
   .email_adress {
     display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero__content {
+    .btn {
+      width: min(140px, calc((100vw - 106px) / 2));
+    }
+
   }
 }

@@ -1,5 +1,18 @@
 <section class="projects" id="projects">
-  <app-project-card [project]="currentProject" [index]="currentIndex" />
+  <dialog
+    #projectDialog
+    class="projects__dialog"
+    aria-labelledby="project-title"
+    (close)="currentIndex = null"
+  >
+    @if (currentIndex !== null) {
+      <app-project-card
+        [project]="projects[currentIndex]"
+        [index]="currentIndex"
+        (next)="nextProject(projectDialog)"
+      />
+    }
+  </dialog>
 
   <div class="projects__wrapper__all">
     <div class="projects__container">
@@ -9,15 +22,16 @@
 
       <div class="projects__container-projects">
         @for (project of projects; track $index) {
-          <div
+          <button
+            type="button"
             class="projects__container-project {{ project.name }}"
-            (click)="updateProject($index)"
+            (click)="updateProject($index, projectDialog)"
           >
-            <div class="projects__container-project-header">
-              <h3>{{ project.name }}</h3>
-              <img class="arrow_up" src="icon/portfolio_arrow_outward.png" alt="arrow-up" />
-            </div>
-            <div>
+            <span class="projects__container-project-header">
+              <span class="projects__container-project-title">{{ project.name }}</span>
+              <img class="arrow_up" src="icon/portfolio_arrow_outward.png" alt="" />
+            </span>
+            <span>
               @for (skill of project.skills; track $index) {
                 @if ($index <= project.skills.length - 1) {
                   <span class="projects__container-project-skill">{{ skill }}</span>
@@ -27,8 +41,8 @@
                   }
                 }
               }
-            </div>
-          </div>
+            </span>
+          </button>
         }
       </div>
     </div>

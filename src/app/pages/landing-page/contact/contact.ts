@@ -1,47 +1,58 @@
-import { Component, inject } from '@angular/core';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms'; // [cite: 5]
-import { CommonModule } from '@angular/common';
+import { Component, inject, signal } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-contact',
   standalone: true,
-  imports: [TranslatePipe, ReactiveFormsModule, CommonModule], //
+  imports: [TranslatePipe, ReactiveFormsModule],
   templateUrl: './contact.html',
   styleUrl: './contact.scss',
 })
 export class Contact {
-  private translateService = inject(TranslateService);
-  private fb = inject(FormBuilder); //
+  private fb = inject(FormBuilder);
+  submission = signal<'idle' | 'sending' | 'success' | 'error'>('idle');
 
-  // Formular-Definition
-  contactForm = this.fb.group({
-    name: ['', [Validators.required]],
-    email: ['', [Validators.required, Validators.email]],
-    message: ['', [Validators.required]],
-    privacy: [false, [Validators.requiredTrue]],
+  contactForm = this.fb.nonNullable.group({
+    name: ['', [Validators.required, Validators.pattern(/\S/), Validators.maxLength(120)]],
+    email: ['', [Validators.required, Validators.email, Validators.maxLength(254)]],
+    message: ['', [Validators.required, Validators.pattern(/\S/), Validators.maxLength(4000)]],
+    privacy: [false, Validators.requiredTrue],
+    website: [''],
   });
 
-  // Getter für die Validierung im HTML [cite: 8, 9]
   get name() {
-    return this.contactForm.get('name');
-  }
-  get email() {
-    return this.contactForm.get('email');
-  }
-  get message() {
-    return this.contactForm.get('message');
-  }
-  get privacy() {
-    return this.contactForm.get('privacy');
+    return this.contactForm.controls.name;
   }
 
-  submit() {
-    this.contactForm.markAllAsTouched(); // [cite: 7]
-    if (this.contactForm.invalid) {
-      console.log('Form ist invalid'); // [cite: 7]
-      return;
+  get email() {
+    return this.contactForm.controls.email;
+  }
+
+  get message() {
+    return this.contactForm.controls.message;
+  }
+
+  async submit() {
+    if (this.submission() === 'sending') return;
+    this.contactForm.markAllAsTouched();
+    if (this.contactForm.invalid) return;
+
+    this.submission.set('sending');
+    try {
+      const response = await fetch(new URL('contact.php', document.baseURI), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(this.contactForm.getRawValue()),
+      });
+      if (!response.ok || (await response.json()).ok !== true) {
+        this.submission.set('error');
+        return;
+      }
+      this.contactForm.reset();
+      this.submission.set('success');
+    } catch {
+      this.submission.set('error');
     }
-    console.log(this.contactForm.value); // [cite: 8]
   }
 }
