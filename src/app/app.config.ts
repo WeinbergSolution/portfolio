@@ -28,7 +28,7 @@ export const appConfig: ApplicationConfig = {
       fallbackLang: 'en',
       loader: provideTranslateHttpLoader({
         prefix: 'i18n/',
-        suffix: '.json?v=3',
+        suffix: '.json?v=4',
       }),
     }),
     provideAppInitializer(() => {

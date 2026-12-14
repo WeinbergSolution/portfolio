@@ -30,7 +30,7 @@
         "button": "Let's talk"
     },
     "future": {
-        "headline": "Future Projects",
+        "headline": "Projects",
         "description": "Here you can find a selection of my work",
         "sakura": {
             "descriptionText": "A ramen restaurant website"
@@ -79,8 +79,8 @@
     "contact": {
         "headline": "Contact me",
         "headline-description": "Let's work together",
-        "headlineTwo": "Do you have a problem to solve?",
-        "headlineTwoDescription": "Encourage people to contact you and describe what role you are interested in. Show that you’ll add value to their projects through your work.",
+        "headlineTwo": "Frontend development for your team",
+        "headlineTwoDescription": "I'm looking for a frontend developer role focused on Angular, TypeScript and JavaScript. I worked with a team to build Join, a Kanban board. My own projects include an interactive photo gallery and a food-ordering app with a shopping cart. I'd like to bring that experience to your team and build web applications that are easy to use on both mobile and desktop.",
         "description": "Do you need a frontend developer?",
         "linkTextOne": "Let's talk about it!",
         "name": "What is your name?",

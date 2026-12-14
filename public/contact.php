@@ -4,10 +4,12 @@ declare(strict_types=1);
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 
-function respond(int $status, bool $ok): void
+$siteEmail = 'Pascalgiercke@gmail.com';
+
+function respond(int $status, bool $success): void
 {
     http_response_code($status);
-    echo json_encode(['ok' => $ok]);
+    echo json_encode(['success' => $success]);
     exit;
 }
 
@@ -26,6 +28,9 @@ if ($body === false || strlen($body) > 40000) {
     respond(413, false);
 }
 $data = json_decode($body, true);
+if (json_last_error() !== JSON_ERROR_NONE) {
+    respond(400, false);
+}
 
 if (!is_array($data) || ($data['privacy'] ?? false) !== true) {
     respond(422, false);
@@ -56,7 +61,7 @@ $headers = [
 ];
 
 $accepted = function_exists('mail') && @mail(
-    'Pascalgiercke@gmail.com',
+    $siteEmail,
     'Neue Nachricht vom Portfolio',
     quoted_printable_encode($body),
     $headers

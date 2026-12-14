@@ -45,7 +45,8 @@ export class Contact {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(this.contactForm.getRawValue()),
       });
-      if (!response.ok || (await response.json()).ok !== true) {
+      const isJson = response.headers.get('Content-Type')?.includes('application/json');
+      if (!response.ok || !isJson || (await response.json()).success !== true) {
         this.submission.set('error');
         return;
       }

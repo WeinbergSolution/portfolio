@@ -30,7 +30,7 @@
         "button": "Reden wir!"
     },
     "future": {
-        "headline": "Zukünftige Projekte",
+        "headline": "Projekte",
         "description": "Hier finden Sie eine Auswahl meiner Arbeiten",
         "sakura": {
             "descriptionText": "Eine Ramen-Resturant Website"
@@ -79,8 +79,8 @@
     "contact": {
         "headline": "Kontakt aufnehmen",
         "headline-description": "Lassen Sie uns zusammenarbeiten",
-        "headlineTwo": "Haben Sie ein Problem zu lösen?",
-        "headlineTwoDescription": "Ermutige andere, dich zu kontaktieren, und beschreibe, für welche Position du dich interessierst. Zeige, dass du mit deiner Arbeit einen Mehrwert für ihre Projekte schaffen wirst.",
+        "headlineTwo": "Frontend-Entwicklung für Ihr Team",
+        "headlineTwoDescription": "Ich suche eine Stelle als Frontend-Entwickler mit Schwerpunkt auf Angular, TypeScript und JavaScript. Am Kanban-Board Join habe ich im Team gearbeitet. In eigenen Projekten habe ich eine interaktive Bildergalerie und eine Bestell-App mit Warenkorb umgesetzt. Diese Erfahrung möchte ich in Ihr Team einbringen und Webanwendungen entwickeln, die auf dem Handy und am Desktop einfach zu bedienen sind.",
         "description": "Benötigen Sie einen Frontend-Entwickler?",
         "linkTextOne": "Lassen Sie uns darüber sprechen!",
         "name": "Wie ist Ihr Name?",
