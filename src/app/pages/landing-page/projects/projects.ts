@@ -43,7 +43,8 @@ export class Projects {
       status: 'done',
       skills: ['Angular', 'TypeScript', 'HTML', 'CSS'],
       link: 'https://github.com/WeinbergSolution/join-project',
-      linkProject: 'https://pascalweinberg.developerakademie.net/angular-projects/modul-15/join/index.html',
+      linkProject:
+        'https://pascalweinberg.developerakademie.net/angular-projects/modul-15/join/index.html',
       logo: 'img/join.jpg',
     },
     {
@@ -54,6 +55,15 @@ export class Projects {
       link: 'https://github.com/WeinbergSolution/bookstore',
       linkProject: 'https://pascalweinberg.developerakademie.net/bookstore/index.html',
       logo: 'img/bookstore-preview.png',
+    },
+    {
+      name: 'Pokedex',
+      description: 'future.pokedex.descriptionText',
+      status: 'done',
+      skills: ['HTML', 'CSS', 'JavaScript'],
+      link: 'https://github.com/WeinbergSolution/Pokedex',
+      linkProject: 'https://pascalweinberg.developerakademie.net/Pokedex/index.html',
+      logo: 'img/Pokedex.png',
     },
   ];
 
